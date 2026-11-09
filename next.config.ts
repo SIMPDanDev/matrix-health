@@ -29,6 +29,10 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   // Не сообщаем, на чём сделан сайт
   poweredByHeader: false,
+  // Заголовок, описание, canonical и hreflang — всегда в <head>, а не потоком в <body>:
+  // Google не учитывает canonical вне <head> («Канонический вариант не выбран пользователем» в Search Console).
+  // Метаданные берутся из кеша, так что первая отрисовка почти не замедляется.
+  htmlLimitedBots: /.*/,
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }]
   },
