@@ -17,7 +17,7 @@ export function MailTest({ user, configured }: { user: string; configured: boole
 
   return (
     <div className="space-y-5 text-[15px]">
-      <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[160px_1fr]">
+      <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[160px_minmax(0,1fr)]">
         <dt className="text-mute">Отправитель</dt>
         <dd>{configured ? <span className="font-medium">{user}</span> : <span className="text-signal">не подключён — нет GMAIL_USER и GMAIL_APP_PASSWORD</span>}</dd>
       </dl>

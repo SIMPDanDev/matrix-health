@@ -25,7 +25,7 @@ export function SettingsForm({ settings: s }: { settings: Settings }) {
         const fd = new FormData(e.currentTarget)
         startTransition(() => action(fd))
       }}
-      className="grid items-start gap-6 xl:grid-cols-2"
+      className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2"
     >
       {/* Левая колонка — основные настройки (на русском) */}
       <div className="space-y-6">

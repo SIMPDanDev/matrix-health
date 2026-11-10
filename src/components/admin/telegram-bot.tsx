@@ -28,7 +28,7 @@ export function TelegramBot({ username, hasToken, chatIds }: { username: string 
 
   return (
     <div className="space-y-5 text-[15px]">
-      <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[160px_1fr]">
+      <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[160px_minmax(0,1fr)]">
         <dt className="text-mute">Бот</dt>
         <dd>
           {username ? (

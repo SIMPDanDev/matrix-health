@@ -47,7 +47,7 @@ export default async function OrderPage(props: PageProps<'/admin/orders/[id]'>) 
         <StatusSelect id={order.id} status={order.status} />
       </AdminTitle>
 
-      <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <Card title="Состав заказа">
             <table className="w-full text-[15px]">

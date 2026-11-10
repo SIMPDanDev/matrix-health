@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { startTransition, useActionState, useState, type ReactNode } from 'react'
+import { localePath } from '@/i18n/config'
 import { deleteProduct, saveProduct } from '@/lib/admin/actions'
 import { slugify } from '@/lib/format'
 import type { Category, FilterOption, Product, ProductText } from '@/lib/types'
@@ -56,7 +57,7 @@ export function ProductForm({
         const fd = new FormData(e.currentTarget)
         startTransition(() => action(fd))
       }}
-      className="grid gap-6 pb-24 xl:grid-cols-[1fr_360px]"
+      className="grid grid-cols-1 gap-6 pb-24 xl:grid-cols-[minmax(0,1fr)_360px]"
     >
       <input type="hidden" name="id" value={p?.id ?? ''} />
 
@@ -82,7 +83,7 @@ export function ProductForm({
                     className={input}
                   />
                 </Field>
-                <Field label="Адрес страницы" hint={`Сайт: /en/product/${slug || '…'} (и /ro/…, /ru/…)`}>
+                <Field label="Адрес страницы" hint={`Сайт: /product/${slug || '…'} (и /ro/…, /ru/…)`}>
                   <input
                     name="slug"
                     value={slug}
@@ -123,7 +124,7 @@ export function ProductForm({
           {p && (
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {(['en', 'ro', 'ru'] as const).map((l) => (
-                <Link key={l} href={`/${l}/product/${p.slug}`} target="_blank" className="inline-flex items-center gap-1.5 text-brand hover:underline">
+                <Link key={l} href={localePath(l, `/product/${p.slug}`)} target="_blank" className="inline-flex items-center gap-1.5 text-brand hover:underline">
                   <IconExternal size={14} /> {l.toUpperCase()}
                 </Link>
               ))}

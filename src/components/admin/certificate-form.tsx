@@ -82,7 +82,7 @@ export function CertificateForm({
         </fieldset>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-[1fr_180px]">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_180px]">
         <label className="block">
           <span className={label}>Название документа</span>
           <input name="title" required defaultValue={cert?.title ?? 'Сертификат анализа'} className={input} />

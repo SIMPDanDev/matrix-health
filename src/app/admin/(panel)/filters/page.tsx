@@ -43,7 +43,7 @@ export default async function FiltersPage() {
         </p>
       )}
 
-      <div className="grid items-start gap-6 2xl:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-6 2xl:grid-cols-2">
         {SECTIONS.map((section) => {
           const options = filters.filter((f) => f.kind === section.kind)
           return (
