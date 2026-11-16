@@ -42,7 +42,9 @@ export function rememberDose(variants: { id: string; label: string }[], id: stri
   const code = id ? variantCodes(variants)[id] : null
   if (code) url.searchParams.set('dose', code.toLowerCase())
   else url.searchParams.delete('dose')
-  window.history.replaceState(window.history.state, '', url)
+  // Первый аргумент — именно null: так Next.js видит смену адреса и обновляет useSearchParams
+  // (список документов под дозировку). С window.history.state он считает это своей навигацией и молчит.
+  window.history.replaceState(null, '', url)
 }
 
 /** Названия дозировок, к которым относится сертификат, в порядке вариантов. Пусто — документ для всех дозировок */
