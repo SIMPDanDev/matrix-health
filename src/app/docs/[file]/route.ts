@@ -25,6 +25,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
     'Content-Disposition': `inline; filename="${name}"`,
     // Браузер — 5 минут, CDN Vercel — 10 минут: заменили файл в админке — новый появится так же быстро, как каталог
     'Cache-Control': 'public, max-age=300, s-maxage=600',
+    // Адрес с точкой (.pdf) proxy не обрабатывает — защитные заголовки ставим здесь:
+    // браузер не угадывает тип файла, а документ нельзя встроить в чужую страницу
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
   })
   const length = upstream.headers.get('content-length')
   if (length) headers.set('Content-Length', length)

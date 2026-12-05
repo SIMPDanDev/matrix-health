@@ -275,7 +275,9 @@ declare
   v_label     text;
   v_subtotal  numeric := 0;
   v_delivery  numeric := 0;
-  v_method    text := coalesce(nullif(p_customer ->> 'delivery_method', ''), 'courier');
+  -- Доставляет только курьер магазина. Способ из запроса не принимаем: вызов в обход сайта
+  -- с delivery_method = 'pickup' давал бесплатную доставку при любой сумме
+  v_method    text := 'courier';
   v_settings  record;
 begin
   if coalesce(trim(p_customer ->> 'customer_name'), '') = '' then

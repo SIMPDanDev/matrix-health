@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { DEFAULT_LANG, LANG_COOKIE, hasLocale, localePath, matchLanguage, stripLocale } from '@/i18n/config'
+import { SECURITY_HEADERS } from '@/lib/security-headers'
 import { SUPABASE_KEY, SUPABASE_URL, isSupabaseConfigured } from '@/lib/supabase/env'
 
 // Адреса: английский без префикса (/catalog), румынский и русский — /ro/catalog, /ru/catalog.
@@ -10,7 +11,15 @@ import { SUPABASE_KEY, SUPABASE_URL, isSupabaseConfigured } from '@/lib/supabase
 // Поисковые роботы всегда получают страницу по адресу как есть, без перенаправлений по языку
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|chrome-lighthouse/i
 
+// Заголовки безопасности — на каждый ответ proxy: переписанные и закешированные на Vercel
+// страницы заголовки из next.config не получают (см. lib/security-headers.ts)
 export async function proxy(request: NextRequest) {
+  const response = await route(request)
+  for (const { key, value } of SECURITY_HEADERS) response.headers.set(key, value)
+  return response
+}
+
+async function route(request: NextRequest) {
   const { pathname, search } = request.nextUrl
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return protectAdmin(request)
 
