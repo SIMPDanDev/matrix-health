@@ -89,6 +89,8 @@ async function CatalogView({ searchParams }: Pick<PageProps<'/[lang]/catalog'>, 
         </p>
       </div>
       {category?.description && <p className="mt-3 max-w-xl text-ink-2">{category.description}</p>}
+      {/* Весь каталог без поиска — вводный текст на языке страницы (для читателя и для Google) */}
+      {!category && !filters.q && <p className="mt-3 max-w-3xl leading-relaxed text-ink-2">{t.catalog.intro}</p>}
 
       {/* Отступ p-1 внутри прокручиваемого ряда — чтобы обводка кнопок (ring) не обрезалась по краям */}
       <nav className="-mx-1 mt-6 mb-7 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none]" aria-label={t.nav.categories}>

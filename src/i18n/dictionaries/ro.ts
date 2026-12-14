@@ -236,6 +236,8 @@ const ro: Dictionary = {
 
   catalog: {
     title: 'Catalog',
+    intro:
+      'Catalogul Health Matrix: peptide și produse conexe cu certificat de analiză (COA) pentru fiecare lot. Pe pagina fiecărui produs găsiți descrierea substanței, compoziția și doza dintr-un flacon, condițiile de păstrare și documentele de laborator, pe care le puteți deschide direct pe site. Filtrele după formă și destinație vă ajută să alegeți produsul potrivit, iar numărul lotului de pe ambalaj îl puteți verifica pe pagina Certificate. Nu știți de unde să începeți? Programați o consultație — specialistul va alege peptidele potrivite scopului dumneavoastră.',
     items: { one: '{n} produs', few: '{n} produse', other: '{n} de produse' },
     allProducts: 'Toate produsele',
     searchTitle: 'Căutare: „{q}”',

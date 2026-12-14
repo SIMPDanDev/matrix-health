@@ -233,6 +233,8 @@ const en = {
 
   catalog: {
     title: 'Catalog',
+    intro:
+      'The Health Matrix catalog: peptides and related products with a certificate of analysis (COA) for every batch. Each product page has a description of the substance, its composition and dose per vial, storage conditions and laboratory documents you can open right on the site. Filters by form and purpose help you find the right product, and you can check the batch number from your package on the Certificates page. Not sure where to start? Book a consultation and a specialist will choose peptides for your goal.',
     items: { one: '{n} product', other: '{n} products' } as PluralForms,
     allProducts: 'All products',
     searchTitle: 'Search: “{q}”',
